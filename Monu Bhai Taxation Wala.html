@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Monu Bhai Taxation Wala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: bahi-khata (red cloth ledger) hero, ledger-ruled service list, GST tool, process, FAQ, contact. Single theme. */
+:root{--cloth:#6d0f1c;--cloth-deep:#45070f;--gold:#e3b04b;--paper:#fbf8f4;--ink:#231418;--muted:#6f5b5f;--line:#e6d9d4;
+--display:"Rozha One",Georgia,serif;--body:"Mukta",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body)}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px}
+h3{font-size:1.25rem;line-height:1.3}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:88px}
+.sub{color:var(--muted);max-width:60ch;margin-bottom:40px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+#preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+background:radial-gradient(circle at 50% 40%,var(--cloth),var(--cloth-deep) 75%);color:var(--gold);transition:opacity .7s,visibility .7s}
+#preloader.done{opacity:0;visibility:hidden}
+.namaste{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.namaste::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);border-right-color:var(--gold);animation:spin 1.4s linear infinite}
+.namaste span{font-size:86px;line-height:1;animation:bow 1.6s ease-in-out infinite}
+#preloader p{font:400 clamp(1.7rem,6vw,3rem)/1.2 var(--display);animation:rise .9s .2s both}
+#preloader small{color:#f6e6e0;font-size:1rem;letter-spacing:.08em}
+.bar{width:220px;height:3px;background:#ffffff26;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transform-origin:left;animation:fill 2.8s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bow{50%{transform:translateY(8px) scale(.95)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--cloth-deep);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cloth-deep)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.logo{font:400 1.35rem/1.2 var(--display);color:var(--gold)}
+.links{display:flex;gap:28px;align-items:center}
+.links a:hover{color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;font:600 1rem var(--body);border-radius:4px;cursor:pointer}
+
+.btn{display:inline-block;padding:13px 28px;border-radius:4px;font:700 1rem var(--body);border:1.5px solid var(--gold);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0003}
+.btn.fill{background:var(--gold);color:var(--cloth-deep)}
+
+.hero{background:linear-gradient(135deg,var(--cloth),var(--cloth-deep));color:#fff;padding-block:90px 100px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7vw,5rem);color:var(--gold);margin-bottom:18px}
+.hero p{max-width:52ch;color:#f6e6e0;font-size:1.15rem}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.khata{background:var(--paper);color:var(--ink);border-radius:6px 14px 14px 6px;padding:28px 26px 26px 44px;position:relative;box-shadow:0 30px 60px #0007;transform:rotate(1.5deg)}
+.khata::before{content:"";position:absolute;left:18px;top:14px;bottom:14px;border-left:3px dashed var(--cloth)}
+.khata h3{font-family:var(--display);font-weight:400;color:var(--cloth);font-size:1.5rem;margin-bottom:8px}
+.khata li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.khata b{color:var(--cloth);white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--cloth);padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #45070f1f;border-top-color:var(--gold)}
+.card p{color:var(--muted);margin-top:10px}
+
+.band{background:#f2e9e5}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);padding:28px;display:grid;gap:14px;min-width:0}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{width:100%;font:400 1rem var(--body);padding:11px 13px;border:1px solid #cdb9b3;border-radius:4px;background:#fff;color:var(--ink)}
+.out{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px;font-variant-numeric:tabular-nums}
+.out.total{font-weight:700;font-size:1.3rem;color:var(--cloth);border:0}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--cloth);padding-top:16px}
+.steps div::before{content:counter(s);font:400 2.6rem var(--display);color:var(--cloth);display:block}
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:780px}
+summary{cursor:pointer;font-weight:600;font-size:1.1rem}
+details p{margin-top:10px;color:var(--muted)}
+
+.contact{background:var(--cloth-deep);color:#fff}
+.contact h2{color:var(--gold)}
+.contact .panel{color:var(--ink)}
+.contact .btn.fill{width:100%}
+.info{display:grid;gap:16px;margin-top:28px}
+.info b{display:block;color:var(--gold)}
+#status{min-height:1.6em;color:var(--cloth);font-weight:600}
+footer{background:#2c040a;color:#d9c4be;padding-block:32px;text-align:center}
+footer .logo{display:block;margin-bottom:6px}
+
+.js .reveal{transition:opacity .7s,transform .7s}
+.js .reveal.wait{opacity:0;transform:translateY(24px)}
+
+@media(max-width:880px){
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .grid,.steps{grid-template-columns:1fr 1fr}
+ #menu{display:block}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cloth-deep);flex-direction:column;padding:20px;gap:16px}
+ .links.open{display:flex}
+}
+@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}section{padding-block:64px}.logo{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<noscript><style>#preloader{display:none}</style></noscript>
+
+<div id="preloader" role="status">
+  <div class="namaste"><span role="img" aria-label="Folded hands">&#128591;</span></div>
+  <p>Monu Bhai Taxation Wala</p>
+  <small>Namaste! Swagat hai aapka</small>
+  <div class="bar"><i></i></div>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#home" class="logo">Monu Bhai Taxation Wala</a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#services">Services</a>
+      <a href="#gst">GST Calculator</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn fill">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Monu Bhai Taxation Wala</h1>
+      <p>Income tax, GST and business registration, handled with care. Bring your papers and your questions. We explain everything in simple language.</p>
+      <div class="actions">
+        <a href="#contact" class="btn fill">Book a consultation</a>
+        <a href="#services" class="btn">See our services</a>
+      </div>
+    </div>
+    <aside class="khata">
+      <h3>Papers to keep ready</h3>
+      <ul>
+        <li><span>PAN card</span><b>ITR, GST</b></li>
+        <li><span>Aadhaar card</span><b>ITR, GST</b></li>
+        <li><span>Bank statements</span><b>ITR</b></li>
+        <li><span>Form 16</span><b>Salaried</b></li>
+        <li><span>Sales and purchase bills</span><b>GST</b></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Our services</h2>
+    <p class="sub">For salaried people, shopkeepers, traders, freelancers and growing businesses.</p>
+    <div class="grid">
+      <article class="card reveal"><h3>Income Tax Return</h3><p>ITR filing for salary, business, professional and capital gains income, with old and new regime comparison.</p></article>
+      <article class="card reveal"><h3>GST Registration and Returns</h3><p>New GSTIN, monthly or quarterly returns, input tax credit matching and amendments.</p></article>
+      <article class="card reveal"><h3>TDS Returns</h3><p>TDS calculation, quarterly statements, certificates and correction filing.</p></article>
+      <article class="card reveal"><h3>Business Registration</h3><p>Udyam (MSME), proprietorship, partnership, LLP and private limited company setup.</p></article>
+      <article class="card reveal"><h3>Accounting and Bookkeeping</h3><p>Daily entries, ledgers, profit and loss statement and balance sheet.</p></article>
+      <article class="card reveal"><h3>Tax Notices</h3><p>We read the notice, tell you what it means and help you prepare the reply.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="gst" class="band">
+  <div class="wrap split">
+    <div>
+      <h2>GST calculator</h2>
+      <p class="sub">Add GST to a price, or find how much GST is already inside it. Please confirm the correct rate for your goods or service with us.</p>
+    </div>
+    <div class="panel">
+      <label for="amt">Amount (₹)<input id="amt" type="number" min="0" step="any" value="10000" inputmode="decimal"></label>
+      <label for="rate">GST rate<select id="rate"><option value="5">5%</option><option value="18" selected>18%</option><option value="40">40%</option></select></label>
+      <label for="mode">Amount is<select id="mode"><option value="ex">Without GST</option><option value="in">Including GST</option></select></label>
+      <div class="out"><span>Price before GST</span><span id="base"></span></div>
+      <div class="out"><span>CGST (same state)</span><span id="cgst"></span></div>
+      <div class="out"><span>SGST (same state)</span><span id="sgst"></span></div>
+      <div class="out total"><span>Total</span><span id="total"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Four simple steps from first message to filed return.</p>
+    <div class="steps">
+      <div class="reveal"><h3>Talk to us</h3><p>Tell us what you need by phone, WhatsApp or a visit.</p></div>
+      <div class="reveal"><h3>Share papers</h3><p>We give you a clear list of documents.</p></div>
+      <div class="reveal"><h3>Check the draft</h3><p>You see the figures and approve them before filing.</p></div>
+      <div class="reveal"><h3>Filed</h3><p>We file and send you the acknowledgement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <details><summary>Should I file a return if no tax is payable?</summary><p>It is often useful, for example to claim a TDS refund or to show income proof for a loan or visa. In some cases filing is compulsory even with no tax due.</p></details>
+    <details><summary>When does a business need GST registration?</summary><p>It depends on your turnover, state, type of supply and how you sell. Share these details and we will tell you whether it applies.</p></details>
+    <details><summary>I got a tax notice. What should I do?</summary><p>Do not ignore it. Note the reply date and send us a copy as early as possible.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Talk to Monu Bhai</h2>
+      <p>Send your query and we will get back to you.</p>
+      <div class="info">
+        <div><b>Phone / WhatsApp</b><span data-c="phone"></span></div>
+        <div><b>Email</b><span data-c="email"></span></div>
+        <div><b>Office</b><span data-c="address"></span></div>
+        <div><b>Timings</b><span data-c="hours"></span></div>
+      </div>
+    </div>
+    <form class="panel" id="form">
+      <label for="name">Your name<input id="name" required autocomplete="name"></label>
+      <label for="mobile">Mobile number<input id="mobile" type="tel" required pattern="[0-9]{10}" title="Enter a 10 digit mobile number" autocomplete="tel-national"></label>
+      <label for="service">Service<select id="service"><option>Income Tax Return</option><option>GST</option><option>TDS</option><option>Business Registration</option><option>Accounting</option><option>Tax Notice</option></select></label>
+      <label for="msg">Message<textarea id="msg" rows="3"></textarea></label>
+      <button class="btn fill" type="submit">Send on WhatsApp</button>
+      <p id="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="logo">Monu Bhai Taxation Wala</span>© <span id="year"></span> All rights reserved.</div></footer>
+
+<script>
+// ===== EDIT MONU'S DETAILS HERE =====
+const CONFIG = {
+  phone: "[Add phone number]",
+  whatsapp: "",            // country code + number, digits only, e.g. 91XXXXXXXXXX
+  email: "[Add email address]",
+  address: "[Add office address]",
+  hours: "[Add office timings]"
+};
+
+const $ = id => document.getElementById(id);
+document.documentElement.classList.add("js");
+setTimeout(() => $("preloader").classList.add("done"), 3000);
+
+document.querySelectorAll("[data-c]").forEach(el => el.textContent = CONFIG[el.dataset.c]);
+$("year").textContent = new Date().getFullYear();
+
+const links = $("links"), menu = $("menu");
+const setMenu = open => { links.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); };
+menu.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+links.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
+
+const money = n => "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+function calc(){
+  const a = Math.max(0, parseFloat($("amt").value) || 0), r = Number($("rate").value) / 100;
+  const base = $("mode").value === "in" ? a / (1 + r) : a, tax = base * r;
+  $("base").textContent = money(base);
+  $("cgst").textContent = $("sgst").textContent = money(tax / 2);
+  $("total").textContent = money(base + tax);
+}
+["amt","rate","mode"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!CONFIG.whatsapp) { $("status").textContent = "WhatsApp number is not added yet."; return; }
+  const text = `Namaste Monu Bhai,\nName: ${$("name").value}\nMobile: ${$("mobile").value}\nService: ${$("service").value}\n${$("msg").value}`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  $("status").textContent = "Press send in WhatsApp to finish. If it did not open, message us on the number shown.";
+});
+
+// Reveal on scroll: only hide items that start below the screen
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove("wait"); io.unobserve(x.target); } }));
+  document.querySelectorAll(".reveal").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); } });
+}
+</script>
+
+</body></html>
